@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Word Search Kuliner Nusantara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+  <div class="loading-center">
+    <!-- LOGO GAME -->
+    <img src="assets/papa.jpeg" alt="NUSAWORD Logo" class="loading-logo-img">
+
+    <!-- TEXT -->
+    <div class="loading-text">Memuat...</div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-wrapper">
+      <div id="progress"></div>
+    </div>
+  </div>
+</div>
+
+<button id="backBtn">⟵</button>
+
+<div id="audioToggle">
+  <div class="knob">🔊</div>
+</div>
+
+<audio id="bgMusic" src="assets/musik.mp3" loop></audio>
+
+<div id="levelSelect" class="level-page">
+  <h1>Pilih Level</h1>
+
+  <div class="level-list">
+    <div class="level-card" data-box="1">
+      <div class="level-range">1 – 5</div>
+      <div class="level-desc">Paket Level</div>
+    </div>
+
+    <div class="level-card" data-box="2">
+      <div class="level-range">6 – 10</div>
+      <div class="level-desc">Paket Level</div>
+    </div>
+
+    <div class="level-card" data-box="3">
+      <div class="level-range">11 – 15</div>
+      <div class="level-desc">Paket Level</div>
+    </div>
+
+    <div class="level-card" data-box="4">
+      <div class="level-range">16 – 20</div>
+      <div class="level-desc">Paket Level</div>
+    </div>
+  </div>
+  <div class="chart-placeholder"></div>
+</div>
+
+
+<div class="game-panel">
+  <h1>Kuliner Nusantara</h1>
+  <h3 id="levelText">Level 1</h3>
+
+  <!-- Container utama untuk menyelaraskan lebar -->
+<div id="gameContent">
+  <div id="topBar">
+    <div id="score">Skor: 0</div>
+    <div id="hearts"></div>
+  </div>
+  <div id="wordList"></div>
+  <div id="grid"></div>
+</div>
+</div>
+
+<div id="popup">
+  🎉 LANJUT LEVEL!
+  <div class="popup-buttons">
+    <button id="nextLevelBtn">Lanjut</button>
+  </div>
+</div>
+
+<!-- ===== GAME OVER POPUP ===== -->
+<div id="gameOverPopup" class="popup-overlay">
+  <div class="popup-content">
+    <!-- GANTI HEADER DENGAN TULISAN "GAME OVER" -->
+    <div class="popup-header">
+      <h2>GAME OVER</h2>
+    </div>
+    <div class="popup-message">
+      Kamu kehabisan nyawa!
+    </div>
+    <div class="popup-buttons">
+      <button id="retryBtn" class="btn-primary">Main Lagi</button>
+      <button id="quitBtn" class="btn-secondary">Menyerah</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

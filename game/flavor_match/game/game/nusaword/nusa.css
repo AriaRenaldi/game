@@ -1,0 +1,708 @@
+body {
+  font-family: Arial, sans-serif;
+  background: url("assets/langit.jpg") center/cover no-repeat fixed;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+h1 { margin-bottom: 0; }
+
+#levelText {
+  margin: 5px 0 20px;
+  font-weight: bold;
+}
+
+#topBar {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 0; /* ⚠️ Pastikan tidak ada padding */
+  margin: 0;  /* ⚠️ Pastikan tidak ada margin tambahan */
+}
+
+#gameContent {
+  width: fit-content;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0; /* ⚠️ pastikan tidak ada padding */
+  gap: 10px; /* jika ingin jarak antar elemen */
+}
+
+#topBar {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#score {
+  color: #2a9d8f;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap; /* agar teks tidak wrap */
+}
+
+#hearts {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  align-items: center;
+}
+
+
+#wordList {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.word-card {
+  background: #fff3b0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  font-weight: bold;
+}
+
+.word-card.found-word {
+  background: #caf0f8;
+  text-decoration: line-through;
+}
+
+#grid {
+  display: grid;
+  gap: 0px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  border-radius: 50px;   /* bulat luar grid */
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background: #fefae0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+
+  /* efek halus */
+  transition: 
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  border: none;
+  box-sizing: border-box;
+}
+
+.cell:hover {
+  background: #faedcd;
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+
+.cell.selected {
+  background: #90e0ef;
+  box-shadow: 0 0 8px rgba(42,157,143,0.6);
+  transform: scale(1.05);
+}
+
+.game-panel {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  max-width: 500px;
+  width: 90%;
+  margin: 20px auto;
+  color: #333;
+}
+
+.game-panel h1,
+.game-panel h3,
+.game-panel #hearts,
+.game-panel .word-card,
+.game-panel .cell {
+  color: #333 !important;
+}
+
+.game-panel .word-card.found-word {
+  color: #000 !important;
+}
+
+/* ===== RESPONSIVE MODE UNTUK LEVEL TINGGI ===== */
+.game-panel.wide-mode {
+  max-width: 700px; /* Lebar lebih luas */
+  width: 95%;
+  padding: 25px;
+}
+
+.game-panel.wide-mode #grid {
+  margin-bottom: 35px;
+}
+
+.game-panel.wide-mode .cell {
+  width: 36px;     /* Ukuran cell sedikit lebih kecil agar muat lebih banyak */
+  height: 36px;
+  font-size: 14px; /* Agar teks tetap pas */
+}
+
+.game-panel.wide-mode .word-card {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* Jika level sangat tinggi (misal > 20), tambahkan mode extra wide */
+.game-panel.wide-mode.level-20-plus {
+  max-width: 850px;
+}
+
+.game-panel.wide-mode.level-20-plus .cell {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.game-panel.wide-mode.level-20-plus .word-card {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.game-panel.wide-mode #gameContent {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 10px;
+}
+
+/* ===== POPUP ===== */
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 32px;
+  z-index: 10;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#popup .popup-buttons button {
+  padding: 10px 20px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#nextLevelBtn {
+  background: #2a9d8f;
+  color: white;
+}
+
+
+ /* ===== GAME STYLE LOADING ===== */
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+}
+
+.loading-center {
+  text-align: center;
+}
+
+
+
+  /* ===== LOADING LOGO ANIMATION ===== */
+  .loading-logo-img {
+    width: 300px;
+    height: auto;
+    margin: 30px auto;
+    animation: fadeInScale 1.5s ease-out forwards;
+    filter: drop-shadow(0 0 10px #ff9e00);
+  }
+
+  @keyframes fadeInScale {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Jika ingin efek glow saat loading selesai */
+  .loading-logo-img.loaded {
+    animation: pulseGlow 2s infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    from {
+      filter: drop-shadow(0 0 10px #ff9e00);
+    }
+    to {
+      filter: drop-shadow(0 0 20px #ff6b6b);
+    }
+  }
+
+/* TEXT */
+.loading-text {
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+/* PROGRESS BAR */
+.progress-wrapper {
+  width: 260px;
+  height: 8px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: auto;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #22d3ee);
+  box-shadow: 0 0 12px #38bdf8;
+  transition: width 0.3s ease;
+}
+
+
+#progressBar {
+  width: 80%;
+  max-width: 400px;
+  height: 12px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+/* ===== BACK BUTTON ===== */
+/* ===== BACK BUTTON (AUDIO STYLE) ===== */
+#backBtn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+  /* SAMA KAYA AUDIO */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: 
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* SAAT GAME AKTIF */
+#backBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#audioToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 64px;
+  height: 32px;
+  background: rgba(0,0,0,0.55);
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+  transition: background 0.2s ease;
+}
+
+#audioToggle.off {
+  background: rgba(180,180,180,0.6);
+}
+
+#audioToggle .knob {
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 50%;
+  margin: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+#audioToggle.off .knob {
+  transform: translateX(32px);
+}
+@keyframes foundPop {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  60% {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(90,180,255,0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 6px rgba(90,180,255,0.4);
+  }
+}
+
+.cell.found {
+  background: #d8f3dc;          /* terang & aman */
+  color: #1f2933;
+  animation: foundPop 0.3s ease;
+}
+.word-card.found-word {
+  background: #e0f2fe;
+  text-decoration: line-through;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+#hearts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 24px;
+}
+
+#hearts span {
+  display: inline-block;
+  animation: heartIn 0.3s ease;
+}
+
+@keyframes heartIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* animasi hati pecah */
+#hearts span.crack {
+  animation: heartCrack 0.35s ease forwards;
+}
+
+@keyframes heartCrack {
+  0% {
+    transform: scale(1) translateX(0);
+  }
+  20% {
+    transform: scale(1.2) translateX(-4px);
+  }
+  40% {
+    transform: scale(1.2) translateX(4px);
+  }
+  60% {
+    transform: scale(1.1) translateX(-3px);
+  }
+  80% {
+    transform: scale(1) translateX(3px);
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.level-page {
+  display: none;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #24243e);
+  color: white;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  width: 100%; /* 👈 isi lebar layar */
+  max-width: 100%; /* 👈 jangan batasi lebar */
+}
+
+/* Perlebar container level list */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 600px; /* bisa diubah sesuai kebutuhan */
+  margin: 0 auto;
+}
+
+/* Perlebar setiap level card */
+.level-card {
+  background: linear-gradient(135deg, #ff4b6e, #c73758);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,.25);
+  width: 100%; /* 👈 isi lebar container */
+  transition: transform 0.2s ease;
+}
+
+.level-card:hover {
+  transform: scale(1.02);
+}
+
+/* Progress bar tetap responsif */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9e00, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #ddd;
+  opacity: 0.8;
+  text-align: center;
+}
+
+.level-page h1 {
+  font-size: 36px;
+  margin-top: 0;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.level-page h2 {
+  font-size: 18px;
+  color: #ccc;
+  margin: 0;
+  text-align: center;
+}
+
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.level-card {
+  background: linear-gradient(135deg, #ff4b6e, #c73758);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,.25);
+}
+
+.level-card.locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.level-range {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.level-desc {
+  margin-top: 6px;
+  font-size: 16px;
+  opacity: .9;
+}
+
+.level-card.locked {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(100%);
+}
+
+.game-panel {
+  display: none;
+}
+#levelSelect {
+  display: none;
+}
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9e00, #ff6b6b);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #ddd;
+  opacity: 0.8;
+}
+.level-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(100%);
+}
+/* ===== GAME OVER POPUP ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.popup-content {
+  background: #fff3b0; /* Warna kuning lembut */
+  border: 8px solid #ff9e00; /* Border oranye tebal */
+  border-radius: 20px;
+  padding: 25px 30px;
+  text-align: center;
+  max-width: 350px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: popupFadeIn 0.3s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Header GAME OVER */
+.popup-header h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #d81b60; /* Merah muda */
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+}
+
+.popup-message {
+  font-size: 18px;
+  color: #333;
+  margin: 15px 0;
+  line-height: 1.4;
+}
+
+.popup-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 14px 24px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #ff6b6b, #ff4b6e); /* Oranye-Merah */
+  color: white;
+  box-shadow: 0 4px 10px rgba(255,107,107,0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #ff4b6e, #c73758);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255,107,107,0.5);
+}
+
+.btn-secondary {
+  background: linear-gradient(90deg, #4db6ac, #26a69a); /* Biru-Turquoise */
+  color: white;
+  box-shadow: 0 4px 10px rgba(77,182,172,0.4);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(90deg, #26a69a, #009688);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(77,182,172,0.5);
+}
